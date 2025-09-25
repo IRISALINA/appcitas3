@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paso 1 - Horario de la Cita</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container paso-container">
+        <!-- Indicador de progreso -->
+        <div class="progress-bar">
+            <div class="progress-step active">1</div>
+            <div class="progress-step">2</div>
+            <div class="progress-step">3</div>
+            <div class="progress-step">4</div>
+        </div>
+        
+        <div class="header">
+            <span class="heart">💕</span>
+            <h1>APP DE CITAS</h1>
+            <p class="subtitle">Paso 1: Selecciona el horario para tu cita</p>
+        </div>
+        
+        <div class="pregunta-container">
+            <h2 class="pregunta-titulo">¿En qué momento tendrás tu cita?</h2>
+            <p class="pregunta-descripcion">Elige el horario que mejor se adapte a tu plan</p>
+            
+            <form action="/paso1" method="post" class="opciones-grid">
+                <button type="submit" name="hora" value="tarde" class="opcion-btn">
+                    <span class="opcion-emoji">🌅</span>
+                    <span class="opcion-texto">Tarde</span>
+                    <span class="opcion-desc">Perfecto para cafés y actividades al aire libre</span>
+                </button>
+                
+                <button type="submit" name="hora" value="noche" class="opcion-btn">
+                    <span class="opcion-emoji">🌙</span>
+                    <span class="opcion-texto">Noche</span>
+                    <span class="opcion-desc">Ideal para cenas y planes más románticos</span>
+                </button>
+            </form>
+            
+            <div class="nav-buttons">
+                <a href="/" class="nav-btn secondary">🏠 Volver al Inicio</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

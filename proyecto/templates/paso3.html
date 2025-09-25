@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paso 3 - Lugar Específico</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container paso-container">
+        <!-- Indicador de progreso -->
+        <div class="progress-bar">
+            <div class="progress-step completed">1</div>
+            <div class="progress-step completed">2</div>
+            <div class="progress-step active">3</div>
+            <div class="progress-step">4</div>
+        </div>
+        
+        <div class="header">
+            <span class="heart">💕</span>
+            <h1>APP DE CITAS</h1>
+            <p class="subtitle">Paso 3: Elige tu lugar ideal</p>
+        </div>
+        
+        <div class="pregunta-container">
+            <h2 class="pregunta-titulo">
+                {% if plan == 'comer' %}
+                    ¿Qué lugar prefieres para comer?
+                {% else %}
+                    ¿Qué actividad prefieres?
+                {% endif %}
+            </h2>
+            <p class="pregunta-descripcion">Selecciona tu opción favorita</p>
+            
+            <form action="/paso3" method="post" class="opciones-grid">
+                {% if plan == 'comer' %}
+                <button type="submit" name="lugar_comer" value="restaurante" class="opcion-btn">
+                    <span class="opcion-emoji">🍴</span>
+                    <span class="opcion-texto">Restaurante</span>
+                    <span class="opcion-desc">Una experiencia culinaria completa</span>
+                </button>
+                
+                <button type="submit" name="lugar_comer" value="comida rapida" class="opcion-btn">
+                    <span class="opcion-emoji">🍔</span>
+                    <span class="opcion-texto">Comida Rápida</span>
+                    <span class="opcion-desc">Informal y divertido</span>
+                </button>
+                
+                <button type="submit" name="lugar_comer" value="cafeteria" class="opcion-btn">
+                    <span class="opcion-emoji">☕</span>
+                    <span class="opcion-texto">Cafetería</span>
+                    <span class="opcion-desc">Ambiente relajado y conversación</span>
+                </button>
+                
+                {% else %}
+                <button type="submit" name="lugar_actividad" value="museo" class="opcion-btn">
+                    <span class="opcion-emoji">🏛️</span>
+                    <span class="opcion-texto">Museo</span>
+                    <span class="opcion-desc">Cultural e interesante</span>
+                </button>
+                
+                <button type="submit" name="lugar_actividad" value="karaoke" class="opcion-btn">
+                    <span class="opcion-emoji">🎤</span>
+                    <span class="opcion-texto">Karaoke</span>
+                    <span class="opcion-desc">Divertido y rompe el hielo</span>
+                </button>
+                
+                <button type="submit" name="lugar_actividad" value="pintar" class="opcion-btn">
+                    <span class="opcion-emoji">🎨</span>
+                    <span class="opcion-texto">Pintar/Lugar tranquilo</span>
+                    <span class="opcion-desc">Creativo y relajante</span>
+                </button>
+                
+                <button type="submit" name="lugar_actividad" value="musica" class="opcion-btn">
+                    <span class="opcion-emoji">🎵</span>
+                    <span class="opcion-texto">Música en vivo</span>
+                    <span class="opcion-desc">Ambiente musical y romántico</span>
+                </button>
+                {% endif %}
+            </form>
+            
+            <div class="nav-buttons">
+                <a href="/paso2" class="nav-btn secondary">⬅️ Anterior</a>
+                <a href="/" class="nav-btn secondary">🏠 Inicio</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

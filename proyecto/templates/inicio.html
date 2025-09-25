@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App de Citas - Encuentra tu cita ideal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="landing-page">
+        <div class="hero-section">
+            <div class="hero-content">
+                <span class="heart-badge">💕</span>
+                <h1 class="hero-title">APP DE CITAS</h1>
+                <h2 class="hero-subtitle">encuentra tu cita ideal</h2>
+                
+                <p class="hero-description">
+                    Bienvenido a tu app de citas, donde te recomendaremos presupuesto y lugares para que tu primera cita sea la ideal
+                </p>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">73.7%</span>
+                        <span class="stat-text">aceptan que la chica proponga un plan</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">83%</span>
+                        <span class="stat-text">pagan todo en la primera cita</span>
+                    </div>
+                </div>
+                
+                <a href="/paso1" class="cta-button">
+                    💖 Comienza Ahora
+                </a>
+                
+                <div class="scroll-indicator">
+                    <span>Descubre más</span>
+                    <div class="arrow-down">↓</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="features-section">
+            <div class="container">
+                <h2 class="section-title">¿Cómo funciona?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h3>1. Elige tu plan</h3>
+                        <p>Selecciona si quieres comer o hacer una actividad especial</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💰</div>
+                        <h3>2. Define tu presupuesto</h3>
+                        <p>Económico, intermedio o lujoso - tenemos opciones para todos</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📍</div>
+                        <h3>3. Recibe recomendaciones</h3>
+                        <p>Lugares perfectos en Guadalajara para tu cita</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="cta-section">
+            <div class="container">
+                <h2 style="color: black;">¿Listo para tu cita perfecta?</h2>
+                <p style="color: black;">Encuentra el lugar ideal en solo 3 simples pasos</p>
+                <a href="/formulario" class="cta-button secondary" style="color: black;">
+                    💝 Empezar Ahora
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

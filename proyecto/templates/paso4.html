@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paso 4 - Presupuesto</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container paso-container">
+        <!-- Indicador de progreso -->
+        <div class="progress-bar">
+            <div class="progress-step completed">1</div>
+            <div class="progress-step completed">2</div>
+            <div class="progress-step completed">3</div>
+            <div class="progress-step active">4</div>
+        </div>
+        
+        <div class="header">
+            <span class="heart">💕</span>
+            <h1>APP DE CITAS</h1>
+            <p class="subtitle">Paso 4: Define tu presupuesto</p>
+        </div>
+        
+        <div class="pregunta-container">
+            <h2 class="pregunta-titulo">¿Qué tipo de presupuesto tienes?</h2>
+            <p class="pregunta-descripcion">Elige según tu economía y lo que planeas gastar</p>
+            
+            <form action="/paso4" method="post" class="opciones-grid">
+                <button type="submit" name="presupuesto" value="economico" class="opcion-btn">
+                    <span class="opcion-emoji">💰</span>
+                    <span class="opcion-texto">Económico</span>
+                    <span class="opcion-desc">Hasta $500 MXN</span>
+                    <span class="opcion-precio">≤ $500</span>
+                </button>
+                
+                <button type="submit" name="presupuesto" value="intermedio" class="opcion-btn">
+                    <span class="opcion-emoji">💵</span>
+                    <span class="opcion-texto">Intermedio</span>
+                    <span class="opcion-desc">$600 - $900 MXN</span>
+                    <span class="opcion-precio">$600-$900</span>
+                </button>
+                
+                <button type="submit" name="presupuesto" value="lujoso" class="opcion-btn">
+                    <span class="opcion-emoji">💎</span>
+                    <span class="opcion-texto">Lujoso</span>
+                    <span class="opcion-desc">$1000 MXN o más</span>
+                    <span class="opcion-precio">≥ $1000</span>
+                </button>
+            </form>
+            
+            <div class="nav-buttons">
+                <a href="/paso3" class="nav-btn secondary">⬅️ Anterior</a>
+                <a href="/" class="nav-btn secondary">🏠 Inicio</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

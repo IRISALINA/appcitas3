@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App de Citas - Encuentra tu cita ideal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <span class="heart">💕</span>
+            <h1>APP DE CITAS</h1>
+            <p class="subtitle">encuentra tu cita ideal</p>
+        </div>
+        
+        <div class="form-cita">
+            <p style="text-align: center; color: #666; margin-bottom: 30px; font-size: 1.1em;">
+                Bienvenido a tu app de citas, donde te recomendaremos presupuesto y lugares para que tu primera cita sea la ideal
+            </p>
+            
+            <form action="/recomendar" method="post">
+    <div class="form-group">
+        <label>¿En qué momento tendrás tu cita?</label>
+        <select name="hora" required>
+            <option value="">Selecciona una opción...</option>
+            <option value="tarde">🌅 Tarde</option>
+            <option value="noche">🌙 Noche</option>
+        </select>
+    </div>
+    
+    <div class="form-group">
+        <label>¿Te gustaría salir a comer o hacer otra actividad?</label>
+        <select name="plan" id="plan" required onchange="mostrarOpciones()">
+            <option value="">Selecciona una opción...</option>
+            <option value="comer">🍽️ Comer</option>
+            <option value="otra">🎭 Otra actividad</option>
+        </select>
+    </div>
+    
+    <div class="form-group" id="grupo-comer" style="display: none;">
+        <label>¿Qué lugar prefieres para comer?</label>
+        <select name="lugar_comer" id="lugar_comer">
+            <option value="restaurante">🍴 Restaurante</option>
+            <option value="comida rapida">🍔 Comida Rápida</option>
+            <option value="cafeteria">☕ Cafetería</option>
+        </select>
+    </div>
+    
+    <div class="form-group" id="grupo-actividad" style="display: none;">
+        <label>¿Qué actividad prefieres?</label>
+        <select name="lugar_actividad" id="lugar_actividad">
+            <option value="museo">🏛️ Museo</option>
+            <option value="karaoke">🎤 Karaoke</option>
+            <option value="pintar">🎨 Pintar/Lugar tranquilo</option>
+            <option value="musica">🎵 Música en vivo</option>
+        </select>
+    </div>
+    
+    <div class="form-group">
+        <label>¿Qué tipo de presupuesto tienes?</label>
+        <select name="presupuesto" required>
+            <option value="">Selecciona una opción...</option>
+            <option value="economico">💰 Económico (≤ $500)</option>
+            <option value="intermedio">💵 Intermedio ($600-$900)</option>
+            <option value="lujoso">💎 Lujoso (≥ $1000)</option>
+        </select>
+    </div>
+    
+    <button type="submit" class="btn">💖 Comienza Ahora</button>
+</form>
+        </div>
+    </div>
+
+    <script>
+    function mostrarOpciones() {
+        const plan = document.getElementById('plan').value;
+        const grupoComer = document.getElementById('grupo-comer');
+        const grupoActividad = document.getElementById('grupo-actividad');
+        
+        if (plan === 'comer') {
+            grupoComer.style.display = 'block';
+            grupoActividad.style.display = 'none';
+            // Asegurar que tenga un valor por defecto
+            document.getElementById('lugar_comer').required = true;
+            document.getElementById('lugar_actividad').required = false;
+        } else if (plan === 'otra') {
+            grupoComer.style.display = 'none';
+            grupoActividad.style.display = 'block';
+            document.getElementById('lugar_comer').required = false;
+            document.getElementById('lugar_actividad').required = true;
+        } else {
+            grupoComer.style.display = 'none';
+            grupoActividad.style.display = 'none';
+            document.getElementById('lugar_comer').required = false;
+            document.getElementById('lugar_actividad').required = false;
+        }
+    }
+    
+    // También agreguemos validación antes de enviar el formulario
+    document.querySelector('form').addEventListener('submit', function(e) {
+        const plan = document.getElementById('plan').value;
+        
+        if (plan === 'comer' && !document.getElementById('lugar_comer').value) {
+            e.preventDefault();
+            alert('Por favor selecciona un lugar para comer');
+            return;
+        }
+        
+        if (plan === 'otra' && !document.getElementById('lugar_actividad').value) {
+            e.preventDefault();
+            alert('Por favor selecciona una actividad');
+            return;
+        }
+    });
+    
+    // Mostrar/ocultar opciones al cargar la página
+    document.addEventListener('DOMContentLoaded', function() {
+        mostrarOpciones();
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recomendaciones para tu Cita</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Barra de navegación -->
+    <nav class="results-nav">
+        <div class="nav-container">
+            <a href="/" class="nav-logo">💕 AppCitas</a>
+            <div class="nav-links">
+                <a href="/paso1" class="nav-link">🔍 Nueva Búsqueda</a>
+                <a href="/" class="nav-link">🏠 Inicio</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container resultados-container">
+        <div class="header">
+            <span class="heart">💕</span>
+            <h1>TUS RECOMENDACIONES</h1>
+            <p class="subtitle">Lugares perfectos para tu cita</p>
+        </div>
+        
+        <div class="recomendaciones">
+            <div style="text-align: center; margin-bottom: 30px;">
+                <h2 style="color: #ff6b9d; margin-bottom: 15px;">💡 Datos interesantes:</h2>
+                <p style="color: #666; line-height: 1.6;">
+                    <strong>De 60 hombres encuestados:</strong><br>
+                    • El 73.7% aceptan que la chica proponga un plan.<br>
+                    • El 83% pagan normalmente todo en la primera cita, pero te recomendamos llevar tu propio dinero
+                </p>
+            </div>
+            
+            <h2 style="color: #ff6b9d; margin-bottom: 20px; text-align: center;">
+                🎯 Recomendaciones para tu cita:
+            </h2>
+            
+            {% if sugerencias %}
+            {% for nombre, costo in sugerencias %}
+            <div class="lugar-item">
+                <div class="lugar-nombre">{{ nombre }}</div>
+                <div class="lugar-precio">{{ costo }}</div>
+            </div>
+            {% endfor %}
+            {% else %}
+                <div style="text-align: center; color: #666; padding: 40px;">
+                    <h3 style="color: #ff6b9d;">😔 No hay recomendaciones específicas</h3>
+                    <p>Para la combinación <strong>{{ presupuesto }}</strong> + <strong>{{ lugar }}</strong></p>
+                    <p>Te sugerimos intentar con otras opciones o ajustar tu presupuesto.</p>
+                </div>
+            {% endif %}
+            
+            <div style="text-align: center; margin-bottom: 20px; background: #f8f9fa; padding: 15px; border-radius: 10px;">
+                <p><strong>Búsqueda:</strong> {{ plan }} | <strong>Lugar:</strong> {{ lugar }} | <strong>Presupuesto:</strong> {{ presupuesto }} | <strong>Horario:</strong> {{ hora }}</p>
+            </div>
+
+            <!-- Botones de acción -->
+            <div class="action-buttons">
+                <a href="/formulario" class="action-btn primary">
+                    🔄 Hacer otra búsqueda
+                </a>
+                <a href="/" class="action-btn secondary">
+                    🏠 Volver al inicio
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

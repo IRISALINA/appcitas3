@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paso 2 - Tipo de Plan</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container paso-container">
+        <!-- Indicador de progreso -->
+        <div class="progress-bar">
+            <div class="progress-step completed">1</div>
+            <div class="progress-step active">2</div>
+            <div class="progress-step">3</div>
+            <div class="progress-step">4</div>
+        </div>
+        
+        <div class="header">
+            <span class="heart">💕</span>
+            <h1>APP DE CITAS</h1>
+            <p class="subtitle">Paso 2: Selecciona el mejor plan para tu cita</p>
+        </div>
+        
+        <div class="pregunta-container">
+            <h2 class="pregunta-titulo">¿Te gustaría salir a comer o hacer otra actividad?</h2>
+            <p class="pregunta-descripcion">Elige el tipo de experiencia que prefieres</p>
+            
+            <form action="/paso2" method="post" class="opciones-grid">
+                <button type="submit" name="plan" value="comer" class="opcion-btn">
+                    <span class="opcion-emoji">🍽️</span>
+                    <span class="opcion-texto">Comer</span>
+                    <span class="opcion-desc">Restaurantes, cafés y comida rápida</span>
+                </button>
+                
+                <button type="submit" name="plan" value="otra" class="opcion-btn">
+                    <span class="opcion-emoji">🎭</span>
+                    <span class="opcion-texto">Otra actividad</span>
+                    <span class="opcion-desc">Museos, karaoke, pintar y más</span>
+                </button>
+            </form>
+            
+            <div class="nav-buttons">
+                <a href="/paso1" class="nav-btn secondary">⬅️ Anterior</a>
+                <a href="/" class="nav-btn secondary">🏠 Inicio</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
